@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Nasabah - Banking Sales Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-chart-line"></i>
+            <h3>Banking Portal</h3>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="leads.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Daftar Lead</span>
+                <span class="badge">124</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-star"></i>
+                <span>Prioritas Tinggi</span>
+                <span class="badge badge-danger">28</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-phone-alt"></i>
+                <span>Follow Up</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-history"></i>
+                <span>Riwayat</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Pengaturan</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <h4>Ahmad Rizki</h4>
+                    <p>Sales Manager</p>
+                </div>
+            </div>
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="btn-back" onclick="window.history.back()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1>Detail Nasabah</h1>
+            </div>
+            
+            <div class="header-right">
+                <button class="btn btn-primary">
+                    <i class="fas fa-phone"></i> Hubungi
+                </button>
+                <button class="btn btn-outline">
+                    <i class="fas fa-envelope"></i> Email
+                </button>
+                <button class="header-icon">
+                    <i class="fas fa-ellipsis-v"></i>
+                </button>
+            </div>
+        </header>
+        
+        <!-- Detail Content -->
+        <div class="detail-content">
+            <!-- Customer Header -->
+            <div class="customer-header">
+                <div class="customer-info">
+                    <div class="customer-avatar-large">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="customer-details">
+                        <h2>Siti Nurhaliza</h2>
+                        <p><i class="fas fa-briefcase"></i> Marketing Manager</p>
+                        <p><i class="fas fa-envelope"></i> siti.n@email.com</p>
+                        <p><i class="fas fa-phone"></i> +62 812-3456-7890</p>
+                    </div>
+                </div>
+                
+                <div class="customer-score-card">
+                    <div class="score-circle-large high">
+                        <div class="score-value">92%</div>
+                        <div class="score-label">Probabilitas</div>
+                    </div>
+                    <div class="score-info">
+                        <h3>Sangat Tinggi</h3>
+                        <p>Prioritas untuk segera dihubungi</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="action-card" onclick="makeCall()">
+                    <i class="fas fa-phone"></i>
+                    <span>Telepon</span>
+                </button>
+                <button class="action-card" onclick="sendEmail()">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email</span>
+                </button>
+                <button class="action-card" onclick="scheduleMeeting()">
+                    <i class="fas fa-calendar"></i>
+                    <span>Jadwalkan</span>
+                </button>
+                <button class="action-card" onclick="addNote()">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Catatan</span>
+                </button>
+                <button class="action-card" onclick="shareProfile()">
+                    <i class="fas fa-share-alt"></i>
+                    <span>Bagikan</span>
+                </button>
+            </div>
+            
+            <!-- Main Detail Grid -->
+            <div class="detail-grid">
+                <!-- Left Column -->
+                <div class="detail-left">
+                    <!-- Personal Information -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-user-circle"></i> Informasi Personal</h3>
+                        </div>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <span class="info-label">Usia</span>
+                                <span class="info-value">45 tahun</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Status Pernikahan</span>
+                                <span class="info-value">Menikah</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Pendidikan</span>
+                                <span class="info-value">S2 - Master</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Lokasi</span>
+                                <span class="info-value">Jakarta Selatan</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Financial Information -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-wallet"></i> Informasi Keuangan</h3>
+                        </div>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <span class="info-label">Saldo Rata-rata</span>
+                                <span class="info-value highlight">Rp 125.000.000</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Produk yang Dimiliki</span>
+                                <span class="info-value">Tabungan, Kartu Kredit</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Lama Menjadi Nasabah</span>
+                                <span class="info-value">8 tahun</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Status Kredit</span>
+                                <span class="info-value"><span class="badge badge-success">Tidak Ada</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Interaction History -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-history"></i> Riwayat Interaksi</h3>
+                            <button class="btn-text" onclick="showAllHistory()">Lihat Semua</button>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-icon blue">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4>Lead Ditambahkan</h4>
+                                    <p>Lead ditambahkan ke sistem dari kampanye email marketing</p>
+                                    <span class="timeline-date">15 Okt 2025, 10:30</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-icon green">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4>Email Terkirim</h4>
+                                    <p>Email penawaran deposito terkirim - Email dibuka</p>
+                                    <span class="timeline-date">18 Okt 2025, 14:20</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-icon orange">
+                                    <i class="fas fa-mouse-pointer"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4>Link Diklik</h4>
+                                    <p>Mengklik link "Pelajari Lebih Lanjut" dalam email</p>
+                                    <span class="timeline-date">18 Okt 2025, 14:25</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Notes -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-sticky-note"></i> Catatan Sales</h3>
+                            <button class="btn-text" onclick="addNewNote()">
+                                <i class="fas fa-plus"></i> Tambah
+                            </button>
+                        </div>
+                        <div class="notes-list">
+                            <div class="note-item">
+                                <div class="note-header">
+                                    <strong>Ahmad Rizki</strong>
+                                    <span>20 Okt 2025</span>
+                                </div>
+                                <p>Nasabah menunjukkan ketertarikan tinggi pada produk deposito. Ingin informasi lebih lanjut tentang suku bunga dan jangka waktu.</p>
+                            </div>
+                            
+                            <div class="note-item">
+                                <div class="note-header">
+                                    <strong>Dina Wijaya</strong>
+                                    <span>22 Okt 2025</span>
+                                </div>
+                                <p>Follow up via email. Mengirim perbandingan produk deposito 6 bulan vs 12 bulan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column -->
+                <div class="detail-right">
+                    <!-- Model Explainability -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-brain"></i> Analisis Prediksi Model</h3>
+                            <span class="info-badge">ML Insights</span>
+                        </div>
+                        <p class="card-description">
+                            Model AI memprediksi probabilitas <strong>92%</strong> bahwa nasabah ini akan berlangganan deposito berdasarkan faktor-faktor berikut:
+                        </p>
+                        
+                        <div class="factors-list">
+                            <div class="factor-item">
+                                <div class="factor-header">
+                                    <span class="factor-name">
+                                        <i class="fas fa-coins"></i> Saldo Rata-rata Tinggi
+                                    </span>
+                                    <span class="factor-impact positive">+28%</span>
+                                </div>
+                                <div class="factor-bar">
+                                    <div class="factor-fill positive" style="width: 93%"></div>
+                                </div>
+                                <p class="factor-desc">Saldo rata-rata Rp 125 juta menunjukkan kapasitas finansial yang kuat</p>
+                            </div>
+                            
+                            <div class="factor-item">
+                                <div class="factor-header">
+                                    <span class="factor-name">
+                                        <i class="fas fa-user-clock"></i> Lama Menjadi Nasabah
+                                    </span>
+                                    <span class="factor-impact positive">+18%</span>
+                                </div>
+                                <div class="factor-bar">
+                                    <div class="factor-fill positive" style="width: 75%"></div>
+                                </div>
+                                <p class="factor-desc">8 tahun loyalitas menunjukkan kepercayaan tinggi terhadap bank</p>
+                            </div>
+                            
+                            <div class="factor-item">
+                                <div class="factor-header">
+                                    <span class="factor-name">
+                                        <i class="fas fa-graduation-cap"></i> Tingkat Pendidikan
+                                    </span>
+                                    <span class="factor-impact positive">+15%</span>
+                                </div>
+                                <div class="factor-bar">
+                                    <div class="factor-fill positive" style="width: 68%"></div>
+                                </div>
+                                <p class="factor-desc">Pendidikan S2 berkorelasi dengan pemahaman produk investasi</p>
+                            </div>
+                            
+                            <div class="factor-item">
+                                <div class="factor-header">
+                                    <span class="factor-name">
+                                        <i class="fas fa-chart-line"></i> Aktivitas Transaksi
+                                    </span>
+                                    <span class="factor-impact positive">+12%</span>
+                                </div>
+                                <div class="factor-bar">
+                                    <div class="factor-fill positive" style="width: 60%"></div>
+                                </div>
+                                <p class="factor-desc">Frekuensi transaksi tinggi menunjukkan engagement aktif</p>
+                            </div>
+                            
+                            <div class="factor-item">
+                                <div class="factor-header">
+                                    <span class="factor-name">
+                                        <i class="fas fa-birthday-cake"></i> Usia
+                                    </span>
+                                    <span class="factor-impact positive">+10%</span>
+                                </div>
+                                <div class="factor-bar">
+                                    <div class="factor-fill positive" style="width: 55%"></div>
+                                </div>
+                                <p class="factor-desc">Usia 45 tahun berada di rentang optimal untuk investasi jangka panjang</p>
+                            </div>
+                            
+                            <div class="factor-item">
+                                <div class="factor-header">
+                                    <span class="factor-name">
+                                        <i class="fas fa-credit-card"></i> Tidak Ada Kredit
+                                    </span>
+                                    <span class="factor-impact positive">+9%</span>
+                                </div>
+                                <div class="factor-bar">
+                                    <div class="factor-fill positive" style="width: 50%"></div>
+                                </div>
+                                <p class="factor-desc">Tidak ada beban kredit memungkinkan alokasi dana untuk deposito</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recommendations -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-lightbulb"></i> Rekomendasi Strategi</h3>
+                        </div>
+                        
+                        <div class="recommendations">
+                            <div class="recommendation-item">
+                                <div class="recommendation-icon">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <div class="recommendation-content">
+                                    <h4>Poin Pembuka Percakapan</h4>
+                                    <ul>
+                                        <li>Apresiasi loyalitas 8 tahun sebagai nasabah</li>
+                                        <li>Tawarkan suku bunga spesial untuk nasabah premium</li>
+                                        <li>Jelaskan manfaat diversifikasi dengan deposito</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="recommendation-item">
+                                <div class="recommendation-icon">
+                                    <i class="fas fa-gift"></i>
+                                </div>
+                                <div class="recommendation-content">
+                                    <h4>Produk yang Disarankan</h4>
+                                    <ul>
+                                        <li><strong>Deposito Premium 12 bulan</strong> - Suku bunga 6.5%</li>
+                                        <li><strong>Deposito Berjangka Plus</strong> - Benefit tambahan</li>
+                                        <li>Minimum penempatan: Rp 50 juta</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="recommendation-item">
+                                <div class="recommendation-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="recommendation-content">
+                                    <h4>Waktu Terbaik Follow Up</h4>
+                                    <ul>
+                                        <li>Senin - Kamis, pukul 10:00 - 15:00</li>
+                                        <li>Hindari akhir bulan (periode sibuk)</li>
+                                        <li>Follow up maksimal 3 hari setelah email dibuka</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Similar Profiles -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-users"></i> Profil Serupa yang Berhasil Konversi</h3>
+                        </div>
+                        <div class="similar-profiles">
+                            <div class="similar-item">
+                                <div class="similar-avatar">BW</div>
+                                <div class="similar-info">
+                                    <strong>Bambang W.</strong>
+                                    <p>Manager, 52 tahun • Skor: 89%</p>
+                                    <span class="similar-result">✓ Konversi dalam 5 hari</span>
+                                </div>
+                            </div>
+                            
+                            <div class="similar-item">
+                                <div class="similar-avatar">DL</div>
+                                <div class="similar-info">
+                                    <strong>Dewi L.</strong>
+                                    <p>Director, 48 tahun • Skor: 87%</p>
+                                    <span class="similar-result">✓ Konversi dalam 7 hari</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="card-note">
+                            <i class="fas fa-info-circle"></i> 
+                            Nasabah dengan profil serupa memiliki tingkat konversi 85% dalam 7 hari
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>

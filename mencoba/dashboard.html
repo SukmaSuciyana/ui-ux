@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Banking Sales Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-chart-line"></i>
+            <h3>Banking Portal</h3>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="leads.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Daftar Lead</span>
+                <span class="badge">124</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-star"></i>
+                <span>Prioritas Tinggi</span>
+                <span class="badge badge-danger">28</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-phone-alt"></i>
+                <span>Follow Up</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-history"></i>
+                <span>Riwayat</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Pengaturan</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <h4>Ahmad Rizki</h4>
+                    <p>Sales Manager</p>
+                </div>
+            </div>
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="btn-menu" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Dashboard</h1>
+            </div>
+            
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Cari nasabah...">
+                </div>
+                
+                <button class="header-icon" onclick="toggleNotifications()">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">5</span>
+                </button>
+                
+                <div class="notifications-dropdown" id="notificationsDropdown">
+                    <div class="dropdown-header">
+                        <h3>Notifikasi</h3>
+                        <button class="btn-text">Tandai semua dibaca</button>
+                    </div>
+                    <div class="notification-item unread">
+                        <i class="fas fa-user-plus"></i>
+                        <div>
+                            <p><strong>Lead baru</strong> telah ditambahkan</p>
+                            <span>5 menit lalu</span>
+                        </div>
+                    </div>
+                    <div class="notification-item unread">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <p>Follow up dengan <strong>Budi Santoso</strong> berhasil</p>
+                            <span>1 jam lalu</span>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <i class="fas fa-chart-line"></i>
+                        <div>
+                            <p>Konversi minggu ini meningkat <strong>15%</strong></p>
+                            <span>2 jam lalu</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="header-icon">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+            </div>
+        </header>
+        
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Total Lead</h3>
+                        <p class="stat-number">1,247</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 12% dari bulan lalu
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Konversi</h3>
+                        <p class="stat-number">342</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 8% dari bulan lalu
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Prioritas Tinggi</h3>
+                        <p class="stat-number">28</p>
+                        <span class="stat-change">
+                            <i class="fas fa-minus"></i> Stabil
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Conversion Rate</h3>
+                        <p class="stat-number">27.4%</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 3.2% dari bulan lalu
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts Section -->
+            <div class="charts-row">
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h3>Trend Konversi</h3>
+                        <select class="select-period">
+                            <option>7 Hari Terakhir</option>
+                            <option>30 Hari Terakhir</option>
+                            <option>3 Bulan Terakhir</option>
+                        </select>
+                    </div>
+                    <canvas id="conversionChart"></canvas>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h3>Distribusi Lead Score</h3>
+                        <button class="btn-icon">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    <canvas id="scoreDistributionChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Lead Priority & Recent Activity -->
+            <div class="bottom-section">
+                <div class="priority-leads-card">
+                    <div class="card-header">
+                        <h3>Lead Prioritas Tinggi</h3>
+                        <a href="leads.html" class="btn-text">Lihat Semua</a>
+                    </div>
+                    
+                    <div class="leads-list">
+                        <div class="lead-item" onclick="window.location.href='detail.html?id=1'">
+                            <div class="lead-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="lead-info">
+                                <h4>Siti Nurhaliza</h4>
+                                <p>Marketing Manager • 45 tahun</p>
+                            </div>
+                            <div class="lead-score">
+                                <div class="score-circle high">
+                                    <span>92%</span>
+                                </div>
+                                <span class="score-label">Sangat Tinggi</span>
+                            </div>
+                            <button class="btn-action" onclick="event.stopPropagation(); callLead('Siti Nurhaliza')">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="lead-item" onclick="window.location.href='detail.html?id=2'">
+                            <div class="lead-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="lead-info">
+                                <h4>Bambang Wijaya</h4>
+                                <p>Entrepreneur • 52 tahun</p>
+                            </div>
+                            <div class="lead-score">
+                                <div class="score-circle high">
+                                    <span>89%</span>
+                                </div>
+                                <span class="score-label">Sangat Tinggi</span>
+                            </div>
+                            <button class="btn-action" onclick="event.stopPropagation(); callLead('Bambang Wijaya')">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="lead-item" onclick="window.location.href='detail.html?id=3'">
+                            <div class="lead-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="lead-info">
+                                <h4>Dewi Lestari</h4>
+                                <p>Director • 48 tahun</p>
+                            </div>
+                            <div class="lead-score">
+                                <div class="score-circle high">
+                                    <span>87%</span>
+                                </div>
+                                <span class="score-label">Sangat Tinggi</span>
+                            </div>
+                            <button class="btn-action" onclick="event.stopPropagation(); callLead('Dewi Lestari')">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="lead-item" onclick="window.location.href='detail.html?id=4'">
+                            <div class="lead-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="lead-info">
+                                <h4>Andi Pratama</h4>
+                                <p>IT Manager • 38 tahun</p>
+                            </div>
+                            <div class="lead-score">
+                                <div class="score-circle medium">
+                                    <span>84%</span>
+                                </div>
+                                <span class="score-label">Tinggi</span>
+                            </div>
+                            <button class="btn-action" onclick="event.stopPropagation(); callLead('Andi Pratama')">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="card-header">
+                        <h3>Aktivitas Terkini</h3>
+                        <button class="btn-icon">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon success">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p><strong>Follow up berhasil</strong></p>
+                                <p>Budi Santoso setuju untuk meeting</p>
+                                <span>10 menit lalu</span>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon info">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p><strong>Lead baru ditambahkan</strong></p>
+                                <p>3 lead baru dari kampanye email</p>
+                                <span>1 jam lalu</span>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon warning">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p><strong>Reminder follow up</strong></p>
+                                <p>5 lead perlu dihubungi hari ini</p>
+                                <span>2 jam lalu</span>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon success">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p><strong>Konversi berhasil</strong></p>
+                                <p>Dewi Lestari membuka deposito</p>
+                                <span>3 jam lalu</span>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon info">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p><strong>Email terkirim</strong></p>
+                                <p>28 email penawaran terkirim</p>
+                                <span>5 jam lalu</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="script.js"></script>
+    <script src="charts.js"></script>
+</body>
+</html>

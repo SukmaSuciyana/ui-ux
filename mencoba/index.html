@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking Sales Portal - Predictive Lead Scoring</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .landing-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .landing-container {
+            text-align: center;
+            color: white;
+            max-width: 800px;
+        }
+        
+        .landing-logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .landing-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .landing-subtitle {
+            font-size: 24px;
+            margin-bottom: 10px;
+            opacity: 0.95;
+        }
+        
+        .landing-description {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .landing-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+        
+        .landing-btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .landing-btn-primary {
+            background: white;
+            color: #2563eb;
+        }
+        
+        .landing-btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .landing-btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .landing-btn-secondary:hover {
+            background: white;
+            color: #2563eb;
+            transform: translateY(-5px);
+        }
+        
+        .landing-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .landing-feature {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        
+        .landing-feature:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .landing-feature i {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .landing-feature h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .landing-feature p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .landing-title { font-size: 32px; }
+            .landing-subtitle { font-size: 18px; }
+            .landing-description { font-size: 16px; }
+            .landing-buttons { flex-direction: column; }
+            .landing-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body class="landing-page">
+    <div class="landing-container">
+        <div class="landing-logo">
+            <i class="fas fa-chart-line"></i>
+        </div>
+        
+        <h1 class="landing-title">Banking Sales Portal</h1>
+        <h2 class="landing-subtitle">Predictive Lead Scoring System</h2>
+        
+        <p class="landing-description">
+            Portal berbasis web yang menggunakan Machine Learning untuk memprediksi probabilitas 
+            nasabah berlangganan deposito berjangka. Tingkatkan efisiensi sales dan konversi 
+            hingga 3x lipat dengan prioritisasi lead yang cerdas.
+        </p>
+        
+        <div class="landing-buttons">
+            <a href="register.html" class="landing-btn landing-btn-primary">
+                <i class="fas fa-user-plus"></i>
+                Daftar Sekarang
+            </a>
+            <a href="login.html" class="landing-btn landing-btn-secondary">
+                <i class="fas fa-sign-in-alt"></i>
+                Masuk
+            </a>
+        </div>
+        
+        <div class="landing-features">
+            <div class="landing-feature">
+                <i class="fas fa-brain"></i>
+                <h3>AI-Powered</h3>
+                <p>Prediksi akurat dengan Machine Learning</p>
+            </div>
+            
+            <div class="landing-feature">
+                <i class="fas fa-chart-bar"></i>
+                <h3>Analytics</h3>
+                <p>Dashboard interaktif dengan visualisasi real-time</p>
+            </div>
+            
+            <div class="landing-feature">
+                <i class="fas fa-users"></i>
+                <h3>Lead Scoring</h3>
+                <p>Prioritas lead berdasarkan probabilitas konversi</p>
+            </div>
+            
+            <div class="landing-feature">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Smart Tips</h3>
+                <p>Rekomendasi strategi sales yang personal</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
